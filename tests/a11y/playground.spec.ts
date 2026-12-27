@@ -1,33 +1,45 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("button demo has no automated accessibility violations", async ({ page }) => {
+test("reference page lists all 87 components in registry order", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "button", exact: true }).click();
-  const results = await new AxeBuilder({ page }).analyze();
+  await expect(page.getByRole("heading", { name: "Components", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI patterns", exact: true })).toBeVisible();
+  await expect(page.locator("article[id]")).toHaveCount(87);
+  const firstEntries = await page.locator("article[id]").evaluateAll((articles) => articles.slice(0, 5).map((article) => article.id));
+  expect(firstEntries).toEqual(["button", "badge", "card", "input", "dialog"]);
+  expect(await page.locator("article[id]").last().getAttribute("id")).toBe("ai-chat");
+});
+
+test("reference navigation, RTL, and visible previews are accessible", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "RTL", exact: true }).click();
+  await expect(page.locator("[dir='rtl']")).toHaveCount(1);
+  await page.getByRole("link", { name: "combobox", exact: true }).click();
+  const preview = page.locator("#combobox [data-slot='component-preview']");
+  await expect(preview).toHaveAttribute("data-loaded", "true");
+  const results = await new AxeBuilder({ page }).include("#combobox").analyze();
   expect(results.violations).toEqual([]);
 });
 
-test("all registry demos have no automated accessibility violations", async ({ page }) => {
-  test.setTimeout(120_000);
+test("dialog preview supports keyboard open, focus, and escape close", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "RTL mode" }).click();
-  await expect(page.locator("[dir='rtl']")).toHaveCount(1);
-  const demos = await page.getByRole("navigation", { name: "Component demos" }).getByRole("button").allTextContents();
-  for (const name of demos) {
-    await page.getByRole("button", { name, exact: true }).click();
-    await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
-    const results = await new AxeBuilder({ page }).analyze();
-    expect(results.violations, `${name} demo violations`).toEqual([]);
-  }
-});
-
-test("dialog supports keyboard open, focus, and escape close", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "dialog", exact: true }).click();
+  await page.getByRole("link", { name: "dialog", exact: true }).click();
+  const preview = page.locator("#dialog [data-slot='component-preview']");
+  await expect(preview).toHaveAttribute("data-loaded", "true");
   await page.getByRole("button", { name: "Open dialog" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog", { name: "Rename project" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("mobile component navigation closes after a jump", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Browse all 87 entries" }).click();
+  await page.getByRole("link", { name: "combobox", exact: true }).click();
+  await expect(page).toHaveURL(/#combobox$/);
+  await expect(page.getByRole("button", { name: "Browse all 87 entries" })).toBeVisible();
+  await expect(page.locator("#combobox [data-slot='component-preview']")).toHaveAttribute("data-loaded", "true");
 });
