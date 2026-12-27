@@ -1,0 +1,3 @@
+"use client";
+import { InputGroup, InputGroupTextarea, InputGroupButton } from "@/components/ui/input-group";
+export function PromptInput({ value, onChange, onSubmit, placeholder = "Ask anything…", disabled }: { value: string; onChange: (value: string) => void; onSubmit?: () => void; placeholder?: string; disabled?: boolean }) { return <form onSubmit={event => { event.preventDefault(); onSubmit?.(); }}><InputGroup><InputGroupTextarea aria-label="Prompt" rows={2} value={value} onChange={event => onChange(event.target.value)} placeholder={placeholder} disabled={disabled} /><InputGroupButton type="submit" disabled={disabled || !value.trim()}>Send</InputGroupButton></InputGroup></form>; }

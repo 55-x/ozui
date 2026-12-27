@@ -1,0 +1,2 @@
+import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationLink, PaginationNext } from "@/components/ui/pagination";
+export default function Demo() { return <Pagination><PaginationContent><PaginationItem><PaginationPrevious /></PaginationItem>{[1, 2, 3].map(n => <PaginationItem key={n}><PaginationLink active={n === 2}>{n}</PaginationLink></PaginationItem>)}<PaginationItem><PaginationNext /></PaginationItem></PaginationContent></Pagination>; }

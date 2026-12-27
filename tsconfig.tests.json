@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node", "vitest/globals", "@playwright/test"],
+    "paths": {
+      "@/components/ui/*": ["./packages/registry/src/ui/*"],
+      "@/lib/*": ["./packages/registry/src/lib/*"]
+    }
+  },
+  "include": ["tests", "vitest.config.ts", "playwright.config.ts"]
+}

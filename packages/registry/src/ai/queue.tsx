@@ -1,0 +1,2 @@
+import { Trace } from "@/components/ui/trace";
+export function Queue({ items, title = "Queue" }: { items: { label: string; status?: string }[]; title?: string }) { return <Trace title={title} status={`${items.length} items`}><ol className="space-y-2">{items.map((item, i) => <li key={`${item.label}-${i}`} className="flex justify-between gap-3"><span>{i + 1}. {item.label}</span><span className="text-muted-foreground">{item.status ?? "Queued"}</span></li>)}</ol></Trace>; }

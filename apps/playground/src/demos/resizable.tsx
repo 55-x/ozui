@@ -1,0 +1,2 @@
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
+export default function Demo() { return <ResizablePanelGroup orientation="horizontal" className="h-52 max-w-xl rounded-md border"><ResizablePanel defaultSize="50%" className="p-4">Navigation</ResizablePanel><ResizableHandle /><ResizablePanel defaultSize="50%" className="p-4">Content</ResizablePanel></ResizablePanelGroup>; }

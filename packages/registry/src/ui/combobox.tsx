@@ -1,0 +1,11 @@
+"use client";
+import { Combobox as Base } from "@base-ui/react/combobox";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { InputGroup } from "@/components/ui/input-group";
+export const Combobox = Base.Root;
+export const ComboboxInput = ({ className, ...props }: React.ComponentProps<typeof Base.Input>) => <InputGroup><Base.Input data-slot="combobox-input" className={cn("min-w-0 flex-1 rounded-none border-0 bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-0", className)} {...props} /></InputGroup>;
+export const ComboboxTrigger = ({ className, ...props }: React.ComponentProps<typeof Base.Trigger>) => <Base.Trigger data-slot="combobox-trigger" className={cn("m-1", className)} render={<Button variant="ghost" size="icon" />} {...props} />;
+export const ComboboxPopup = ({ className, ...props }: React.ComponentProps<typeof Base.Popup>) => <Base.Portal><Base.Positioner><Base.Popup data-slot="combobox-popup" className={cn("z-50 max-h-64 min-w-48 overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md", className)} {...props} /></Base.Positioner></Base.Portal>;
+export const ComboboxList = Base.List;
+export const ComboboxItem = ({ className, ...props }: React.ComponentProps<typeof Base.Item>) => <Base.Item data-slot="combobox-item" className={cn("cursor-default rounded px-2 py-1.5 text-sm data-[highlighted]:bg-accent", className)} {...props} />;

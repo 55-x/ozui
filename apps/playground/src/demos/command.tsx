@@ -1,0 +1,2 @@
+import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command";
+export default function Demo() { return <Command className="max-w-sm"><CommandInput placeholder="Type a command…" /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup heading="Suggestions"><CommandItem>Open project</CommandItem><CommandItem>Search files</CommandItem><CommandItem>Settings</CommandItem></CommandGroup></CommandList></Command>; }

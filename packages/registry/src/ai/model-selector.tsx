@@ -1,0 +1,4 @@
+"use client";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu";
+import { InputGroup, InputGroupAddon } from "@/components/ui/input-group";
+export function ModelSelector({ value, models, onValueChange }: { value: string; models: string[]; onValueChange: (value: string) => void }) { return <InputGroup className="w-fit"><InputGroupAddon>Model</InputGroupAddon><DropdownMenu><DropdownMenuTrigger className="rounded px-2 py-1 text-sm">{value}⌄</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuRadioGroup value={value} onValueChange={next => { if (typeof next === "string") onValueChange(next); }}>{models.map(model => <DropdownMenuRadioItem key={model} value={model}>{model}</DropdownMenuRadioItem>)}</DropdownMenuRadioGroup></DropdownMenuContent></DropdownMenu></InputGroup>; }

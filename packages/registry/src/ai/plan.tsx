@@ -1,0 +1,3 @@
+import { Trace } from "@/components/ui/trace";
+export type PlanStep = { title: string; description?: string; status?: "pending" | "active" | "complete" };
+export function Plan({ steps, title = "Plan" }: { steps: PlanStep[]; title?: string }) { return <Trace title={title} status={`${steps.filter(s => s.status === "complete").length}/${steps.length} complete`}><ol className="space-y-2">{steps.map((step, i) => <li key={`${step.title}-${i}`} className="flex gap-2"><span aria-label={step.status ?? "pending"}>{step.status === "complete" ? "✓" : step.status === "active" ? "●" : "○"}</span><div><p className="font-medium">{step.title}</p>{step.description && <p className="text-muted-foreground">{step.description}</p>}</div></li>)}</ol></Trace>; }

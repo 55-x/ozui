@@ -1,0 +1,3 @@
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card";
+import { Button } from "@/components/ui/button";
+export function InlineCitation({ index, title, href, excerpt }: { index: number | string; title: string; href: string; excerpt?: string }) { return <HoverCard><HoverCardTrigger render={<Button variant="ghost" size="sm" className="mx-0.5 size-6 rounded-full p-0 align-baseline" aria-label={`Source ${index}`} />}>{index}</HoverCardTrigger><HoverCardContent><a href={href} className="font-medium underline">{title}</a>{excerpt && <p className="mt-2 text-sm text-muted-foreground">{excerpt}</p>}</HoverCardContent></HoverCard>; }

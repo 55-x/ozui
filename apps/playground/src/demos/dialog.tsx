@@ -1,0 +1,6 @@
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
+export default function DialogDemo() {
+  return <div className="flex flex-wrap gap-3"><Dialog><DialogTrigger render={<Button />}>Open dialog</DialogTrigger><DialogContent><DialogHeader><DialogTitle>Rename project</DialogTitle><DialogDescription>Choose a name that is easy to recognize.</DialogDescription></DialogHeader><label className="grid gap-2 text-sm font-medium">Project name<input className="h-9 rounded-md border border-input bg-background px-3" defaultValue="My project" /></label><DialogFooter><DialogClose render={<Button variant="outline" />}>Cancel</DialogClose><DialogClose render={<Button />}>Save changes</DialogClose></DialogFooter></DialogContent></Dialog><Dialog><DialogTrigger render={<Button variant="outline" />}>No close button</DialogTrigger><DialogContent showCloseButton={false}><DialogHeader><DialogTitle>Heads up</DialogTitle><DialogDescription>This dialog closes with Escape or its action.</DialogDescription></DialogHeader><DialogFooter><DialogClose render={<Button />}>Done</DialogClose></DialogFooter></DialogContent></Dialog></div>;
+}

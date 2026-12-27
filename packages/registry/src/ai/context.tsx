@@ -1,0 +1,3 @@
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card";
+import { Progress } from "@/components/ui/progress";
+export function Context({ label, value, description, progress }: { label: string; value: string; description?: string; progress?: number }) { return <HoverCard><HoverCardTrigger className="cursor-help underline decoration-dotted underline-offset-4">{label}</HoverCardTrigger><HoverCardContent><p className="font-medium">{value}</p>{description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}{progress !== undefined && <Progress className="mt-3" value={progress} aria-label="Context usage" />}</HoverCardContent></HoverCard>; }

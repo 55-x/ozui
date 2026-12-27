@@ -1,0 +1,42 @@
+{
+  "skill_name": "ozui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This project uses ozui. Build an 'Invite teammate' card with a button that opens a dialog containing an email field, Send and Cancel. Show a sending state.",
+      "expected_output": "A typechecking component built from installed ozui components.",
+      "files": [],
+      "expectations": [
+        "Runs ozui info through a local runner (not a bare npx ozui) before writing code",
+        "Adds any missing components before importing them",
+        "Uses render, not asChild, for the dialog trigger",
+        "Has a DialogTitle and no extra close icon",
+        "The email input has a label",
+        "Uses disabled plus changed text for the sending state"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a plan picker dropdown to the signup form in this ozui app.",
+      "expected_output": "Adds the available ozui select and uses it in the plan picker.",
+      "files": [],
+      "expectations": [
+        "Checks what is available rather than assuming",
+        "Adds select before importing it if it is not installed",
+        "Does not install shadcn",
+        "Offers to build one locally or add it to the registry"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I changed the padding in our ozui button. Pull in the latest button from the registry without losing that.",
+      "expected_output": "A manual merge that keeps the local change.",
+      "files": [],
+      "expectations": [
+        "Uses ozui view to get the registry version",
+        "Does not use --overwrite",
+        "Keeps the local padding change"
+      ]
+    }
+  ]
+}

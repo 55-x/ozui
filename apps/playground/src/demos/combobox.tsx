@@ -1,0 +1,2 @@
+import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxPopup, ComboboxItem, ComboboxList } from "@/components/ui/combobox";
+export default function Demo() { return <Combobox items={["React", "Vue", "Svelte", "Solid"]}><div className="flex gap-2"><ComboboxInput placeholder="Search frameworks…" /><ComboboxTrigger>⌄</ComboboxTrigger></div><ComboboxPopup><ComboboxList>{["React", "Vue", "Svelte", "Solid"].map(x => <ComboboxItem key={x} value={x}>{x}</ComboboxItem>)}</ComboboxList></ComboboxPopup></Combobox>; }

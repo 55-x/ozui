@@ -1,0 +1,10 @@
+"use client";
+import { MessageScroller as Base } from "@shadcn/react/message-scroller";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+export const MessageScrollerProvider = Base.Provider;
+export const MessageScroller = ({ className, ...p }: React.ComponentProps<typeof Base.Root>) => <Base.Root className={cn("relative", className)} {...p} />;
+export const MessageScrollerViewport = ({ className, ...p }: React.ComponentProps<typeof Base.Viewport>) => <Base.Viewport aria-label="Messages" className={cn("h-80 overflow-y-auto", className)} {...p} />;
+export const MessageScrollerContent = Base.Content;
+export const MessageScrollerItem = ({ className, ...p }: React.ComponentProps<typeof Base.Item>) => <Base.Item className={cn("mb-3", className)} {...p} />;
+export const MessageScrollerButton = ({ className, ...props }: React.ComponentProps<typeof Base.Button>) => <Base.Button render={<Button variant="outline" size="sm" />} className={cn("absolute end-3 bottom-3", className)} {...props} />;

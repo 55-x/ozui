@@ -1,0 +1,2 @@
+import { Carousel, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
+export default function Demo() { return <div className="max-w-lg space-y-3"><Carousel><CarouselItem><div className="rounded-lg bg-muted p-12 text-center">First slide</div></CarouselItem><CarouselItem><div className="rounded-lg bg-muted p-12 text-center">Second slide</div></CarouselItem><CarouselItem><div className="rounded-lg bg-muted p-12 text-center">Third slide</div></CarouselItem></Carousel><div className="flex gap-2"><CarouselPrevious /><CarouselNext /></div></div>; }

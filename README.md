@@ -10,6 +10,21 @@ Your foundation for building a component library that works your way.
 
 Visit https://ozui.protcol.lat/docs to view the documentation.
 
+## Install and add items
+
+Install the local CLI in your project, initialize the theme, then add registry items:
+
+```sh
+npx --no ozui init
+npx --no ozui add button dialog
+npx --no ozui add --all
+```
+
+The registry includes 66 UI components, 21 AI patterns, and the shared utility and theme
+support files. Read
+[`docs/installation.md`](./docs/installation.md) for setup details and
+[`skills/ozui/cli.md`](./skills/ozui/cli.md) for CLI options.
+
 ## Contributing
 
 Please read the [contributing guide](/CONTRIBUTING.md).
