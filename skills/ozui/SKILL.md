@@ -98,7 +98,7 @@ field, input group, input OTP, button group, item, accordion, collapsible, popov
 hover card, select, dropdown menu, context menu, menubar, navigation menu, alert dialog,
 sheet, drawer, toast, direction, scroll area, combobox, command, calendar, date picker,
 data table, pagination, carousel, chart, resizable, code block, attachment, message scroller,
-questionnaire, trace, and sidebar.
+questionnaire, trace, profile-card, and sidebar.
 
 AI items include chain of thought, plan, queue, reasoning, sources, stack trace, subagent,
 task, terminal, test results, tool, suggestion, checkpoint, confirmation, context, file tree,

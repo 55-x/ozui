@@ -15,6 +15,13 @@
       "files": ["styles/ozui.css"]
     },
     {
+      "name": "use-highlighted-code",
+      "type": "hook",
+      "description": "Tokenize code for syntax-highlighted code blocks",
+      "files": ["hooks/use-highlighted-code.tsx"],
+      "dependencies": ["shiki"]
+    },
+    {
       "name": "button",
       "type": "ui",
       "description": "Button with variants and sizes",
@@ -36,6 +43,14 @@
       "description": "Container with header, content and footer",
       "files": ["ui/card.tsx"],
       "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "profile-card",
+      "type": "ui",
+      "description": "Minimal developer profile with social links and a call to action",
+      "files": ["ui/profile-card.tsx"],
+      "dependencies": ["lucide-react"],
       "registryDependencies": ["utils"]
     },
     {
@@ -108,7 +123,7 @@
     { "name": "carousel", "type": "ui", "description": "Touch friendly carousel with controls", "files": ["ui/carousel.tsx"], "dependencies": ["embla-carousel-react"], "registryDependencies": ["button", "utils"] },
     { "name": "chart", "type": "ui", "description": "Responsive chart primitives", "files": ["ui/chart.tsx"], "dependencies": ["recharts"], "registryDependencies": ["utils"] },
     { "name": "resizable", "type": "ui", "description": "Resizable panel group and handle", "files": ["ui/resizable.tsx"], "dependencies": ["react-resizable-panels"], "registryDependencies": ["utils"] },
-    { "name": "code-block", "type": "ui", "description": "Syntax highlighted code with copy control", "files": ["ui/code-block.tsx"], "dependencies": ["shiki"], "registryDependencies": ["button"] },
+    { "name": "code-block", "type": "ui", "description": "Composable syntax-highlighted code block with header actions and line numbers", "files": ["ui/code-block.tsx"], "dependencies": ["lucide-react"], "registryDependencies": ["button", "utils", "use-highlighted-code"] },
     { "name": "attachment", "type": "ui", "description": "File attachment link with optional size", "files": ["ui/attachment.tsx"], "registryDependencies": ["utils", "button"] },
     { "name": "message-scroller", "type": "ui", "description": "Chat scroller with preserved position and anchors", "files": ["ui/message-scroller.tsx"], "dependencies": ["@shadcn/react"], "registryDependencies": ["utils", "button"] },
     { "name": "questionnaire", "type": "ui", "description": "Accessible multi-step questionnaire primitives", "files": ["ui/questionnaire.tsx"], "dependencies": ["@shadcn/react"], "registryDependencies": ["utils", "button"] },
